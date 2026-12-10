@@ -904,6 +904,40 @@ export default function App() {
         {/* Step-by-Step Setup & Deployment Guide */}
         <section id="guide" className="space-y-6">
           <h2 className="text-xl font-bold text-slate-900 dark:text-white">{t.guideTitle}</h2>
+
+          <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111827] p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="space-y-1 min-w-0">
+              <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {lang === 'fa'
+                  ? 'لینک مستقیم فایل ورکر مبهم‌شده (XOR + Base64) برای دیپلوی در jasaz.pages.dev'
+                  : 'Direct Raw Obfuscated Worker URL for jasaz.pages.dev'}
+              </div>
+              <div
+                dir="ltr"
+                className="text-xs font-mono text-sky-700 dark:text-sky-300 break-all"
+              >
+                https://raw.githubusercontent.com/eror-wgd/MagnusProxy/main/worker/magnus-worker.obfuscated.js
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                handleCopy(
+                  'raw-worker-url',
+                  'https://raw.githubusercontent.com/eror-wgd/MagnusProxy/main/worker/magnus-worker.obfuscated.js'
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 dark:border-slate-700 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              {copiedId === 'raw-worker-url' ? (
+                <Check className="w-3.5 h-3.5" />
+              ) : (
+                <Copy className="w-3.5 h-3.5" />
+              )}
+              <span>{copiedId === 'raw-worker-url' ? t.obfControls.copied : t.copyLink}</span>
+            </button>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {t.steps.map((step) => (
               <div
@@ -925,14 +959,25 @@ export default function App() {
       <footer className="border-t border-slate-200 dark:border-slate-800 mt-12">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 py-6 text-xs text-slate-500 dark:text-slate-400">
           <span>{t.footerText}</span>
-          <a
-            href="https://t.me/KhodePICKO"
-            target="_blank"
-            rel="noreferrer"
-            className="font-medium text-sky-600 dark:text-sky-400 hover:underline"
-          >
-            {t.supportLabel}: https://t.me/KhodePICKO
-          </a>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href="https://github.com/eror-wgd/MagnusProxy"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-slate-700 dark:text-slate-300 hover:underline"
+            >
+              GitHub: eror-wgd/MagnusProxy
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="https://t.me/KhodePICKO"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-sky-600 dark:text-sky-400 hover:underline"
+            >
+              {t.supportLabel}: https://t.me/KhodePICKO
+            </a>
+          </div>
         </div>
       </footer>
     </div>
