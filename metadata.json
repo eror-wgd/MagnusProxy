@@ -1,0 +1,6 @@
+{
+  "name": "Magnus Proxy",
+  "description": "Cloudflare Worker Telegram Proxy Builder, Connection-Loop Fixer, and XOR/Base64 Obfuscator with jasaz.pages.dev deployment support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
